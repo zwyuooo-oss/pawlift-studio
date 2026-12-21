@@ -1,8 +1,8 @@
 # PawLift Studio: Zero-Server Multimodal AI Photo Coach & Shelter Urgency Fundraising for PetFinder.my
 
 **Targeted Tracks:** Main Track | **Budget Deployment Award ($5,000)** | **Premium Feature Award ($5,000)**  
-**Live Demo:** `[INSERT LIVE DEMO URL]` | **Notebook:** `[INSERT KAGGLE NOTEBOOK URL]`  
-**Open-Source Repo (MIT):** `[INSERT GITHUB REPO URL]` | **Demo Video (<3 min):** `[INSERT YOUTUBE URL]`
+**Live Demo:** https://zwyuooo-oss.github.io/pawlift-studio/ | **Notebook:** https://www.kaggle.com/code/zwyuoo/pawlift-studio-ai-fur-good  
+**Open-Source Repo (MIT):** https://github.com/zwyuooo-oss/pawlift-studio | **Demo Video (<3 min):** `[INSERT YOUTUBE URL]`
 
 ---
 
