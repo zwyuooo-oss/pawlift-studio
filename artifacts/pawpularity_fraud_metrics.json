@@ -1,0 +1,125 @@
+{
+  "n_images": 9885,
+  "pawpularity_cv": {
+    "1_Mean_Baseline": {
+      "rmse": 20.598,
+      "pearson_r": 0.0,
+      "top20_mean_pawpularity": 37.84,
+      "bottom20_mean_pawpularity": 37.84,
+      "top_vs_bottom_spread": 0.0
+    },
+    "2_Metadata_12Tags_Ridge": {
+      "rmse": 20.5969,
+      "pearson_r": 0.0212,
+      "top20_mean_pawpularity": 38.66,
+      "bottom20_mean_pawpularity": 37.81,
+      "top_vs_bottom_spread": 0.85
+    },
+    "3_Visual36_Ridge": {
+      "rmse": 20.5116,
+      "pearson_r": 0.093,
+      "top20_mean_pawpularity": 40.85,
+      "bottom20_mean_pawpularity": 36.02,
+      "top_vs_bottom_spread": 4.83
+    },
+    "4_Visual36_LGBM_BrowserCompact": {
+      "rmse": 20.5148,
+      "pearson_r": 0.0903,
+      "top20_mean_pawpularity": 41.35,
+      "bottom20_mean_pawpularity": 35.42,
+      "top_vs_bottom_spread": 5.93
+    },
+    "5_Visual36_Plus_Meta_LGBM": {
+      "rmse": 20.5412,
+      "pearson_r": 0.0843,
+      "top20_mean_pawpularity": 40.69,
+      "bottom20_mean_pawpularity": 35.91,
+      "top_vs_bottom_spread": 4.79
+    }
+  },
+  "diagnostics_cv": {
+    "Blur": {
+      "roc_auc": 0.6746,
+      "pr_auc": 0.1583,
+      "prevalence": 0.0706
+    },
+    "Near": {
+      "roc_auc": 0.7728,
+      "pr_auc": 0.9485,
+      "prevalence": 0.8615
+    },
+    "Collage": {
+      "roc_auc": 0.9571,
+      "pr_auc": 0.7142,
+      "prevalence": 0.0491
+    },
+    "Info": {
+      "roc_auc": 0.8452,
+      "pr_auc": 0.456,
+      "prevalence": 0.0608
+    }
+  },
+  "fraud_benchmarks": {
+    "dhash_precision": 1.0,
+    "dhash_recall": 0.95,
+    "dhash_f1": 0.9744,
+    "dhash_fpr": 0.0,
+    "native_near_dups_in_9912": 1,
+    "isoforest_auc": 0.9841,
+    "hybrid_guard_auc": 0.9908,
+    "hybrid_guard_precision": 0.9636,
+    "hybrid_guard_recall": 0.848,
+    "hybrid_guard_f1": 0.9021
+  },
+  "top_visual_features": [
+    {
+      "feature": "laplacian_center",
+      "share": 0.1465
+    },
+    {
+      "feature": "center_sat",
+      "share": 0.0669
+    },
+    {
+      "feature": "focus_ratio",
+      "share": 0.0521
+    },
+    {
+      "feature": "center_dark_coat_frac",
+      "share": 0.0521
+    },
+    {
+      "feature": "border_luma",
+      "share": 0.0419
+    },
+    {
+      "feature": "center_luma",
+      "share": 0.0371
+    },
+    {
+      "feature": "horiz_symmetry",
+      "share": 0.0369
+    },
+    {
+      "feature": "laplacian_global",
+      "share": 0.0337
+    },
+    {
+      "feature": "luma_std",
+      "share": 0.0337
+    },
+    {
+      "feature": "edge_center",
+      "share": 0.0334
+    },
+    {
+      "feature": "colorfulness",
+      "share": 0.0326
+    },
+    {
+      "feature": "warmth_rb",
+      "share": 0.0286
+    }
+  ],
+  "browser_bundle_kb": 89.1
+}

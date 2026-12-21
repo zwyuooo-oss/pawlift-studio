@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawLift Studio — Zero-Cost AI Fundraising &amp; Photo Coach for PetFinder.my</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🐾</div>
+        <div>
+          <div class="brand-title">PawLift Studio</div>
+          <div class="brand-sub">AI Fur Good • Built for PetFinder.my Shelters</div>
+        </div>
+      </div>
+      <div class="telemetry-pill" id="telemetryPill">
+        <span class="dot-live"></span>
+        <span>100% In-Browser ML • $0.00 Server Cost • <strong id="liveLatency">Ready</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Kaggle PetFinder.my — AI Fur Good Hackathon</div>
+        <h1>Turn Every Pet Photo Into<br /><em>Direct Shelter Lifelines</em></h1>
+        <p class="hero-lead">
+          Pure charity pleas convert under 2%. <strong>PawLift Studio</strong> pairs free, instant
+          <strong>browser-side AI photo coaching</strong> and a <strong>RM 8 ($2) Collectible Pet Card</strong>
+          with calibrated <strong>100-day shelter urgency matching</strong> — running 100% client-side at
+          <strong>$0.02 per 1,000 visitors (95.9% net-to-shelter margin)</strong>.
+        </p>
+        <div class="hero-kpis">
+          <div class="kpi">
+            <div class="kpi-val" id="heroRaisedRm">RM 4,620</div>
+            <div class="kpi-lbl">Sandbox Funds Tracked</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">24,878</div>
+            <div class="kpi-lbl">PetFinder Records Trained</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val">95.9%</div>
+            <div class="kpi-lbl">Net-to-Shelter Margin</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val" id="bundleSizeKpi">~160 KB</div>
+            <div class="kpi-lbl">Total Client ML Payload</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-tag">HOW THE FLYWHEEL WORKS</div>
+        <ol class="flywheel-steps">
+          <li><strong>Upload Any Pet Photo</strong> → Browser LightGBM scores <em>Pawpularity</em> &amp; 4 visual diagnostics in &lt;20 ms (zero cloud GPU).</li>
+          <li><strong>1-Click Auto-Enhance &amp; Card Maker</strong> → Pet owners unlock a high-res Collectible Pet Card for <strong>RM 8 ($2)</strong> via sandbox checkout.</li>
+          <li><strong>ML Urgency Twin Matching</strong> → 100% of proceeds sponsor a matched high-risk shelter pet (Model A, 2.01× funding lift).</li>
+          <li><strong>Perceptual dHash &amp; Fraud Guard</strong> → Blocks stolen photos &amp; bot bursts before payouts ever release.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs-bar">
+    <div class="container tabs-inner" role="tablist">
+      <button class="tab-btn active" data-tab="studio" role="tab">📸 AI Photo Studio &amp; Fur Good Card</button>
+      <button class="tab-btn" data-tab="shelter" role="tab">🏥 Shelter Urgency Optimizer</button>
+      <button class="tab-btn" data-tab="fraud" role="tab">🛡️ Anti-Fraud &amp; Bot Guard</button>
+      <button class="tab-btn" data-tab="science" role="tab">📊 Model Benchmarks &amp; Unit Economics</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: AI PHOTO STUDIO & FUR GOOD CARD ==================== -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="two-col">
+        <!-- Left: Upload + Controls + Diagnostics -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>1. Upload Your Pet Photo (Fresh Input)</h2>
+              <p class="muted">Processed 100% privately in your browser Canvas — never uploaded to any server.</p>
+            </div>
+            <span class="badge badge-teal">Model B1 + B2</span>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="photoInput">
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <div class="dropzone-icon">📷</div>
+            <div class="dropzone-title">Drop a dog or cat photo here, or <span>browse</span></div>
+            <div class="dropzone-sub">JPG / PNG / WebP • Scored by 36-feature LightGBM in &lt;20 ms</div>
+          </label>
+
+          <div class="sample-strip">
+            <span class="sample-label">Or test instant official CC0 samples:</span>
+            <div class="sample-btns" id="samplePhotoBtns"></div>
+          </div>
+
+          <div class="form-row-4">
+            <label>Pet Name
+              <input type="text" id="studioPetName" value="Mochi" maxlength="20" />
+            </label>
+            <label>Species
+              <select id="studioSpecies">
+                <option value="Cat">Cat</option>
+                <option value="Dog">Dog</option>
+              </select>
+            </label>
+            <label>Coat Color
+              <select id="studioColor">
+                <option value="5">Ginger / Cream</option>
+                <option value="1">Black</option>
+                <option value="2">Brown</option>
+                <option value="3">Golden</option>
+                <option value="7">White</option>
+                <option value="6">Gray / Tabby</option>
+              </select>
+            </label>
+            <label>Card Style
+              <select id="studioCardTheme">
+                <option value="editorial">Editorial Magazine</option>
+                <option value="holo">Collectible Trading Card</option>
+                <option value="poster">Shelter Hero Poster</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="enhance-bar">
+            <label class="toggle-wrap">
+              <input type="checkbox" id="autoEnhanceToggle" />
+              <span>✨ Apply 1-Click Smart Crop &amp; Auto-Lighting (Re-scores live with Model B!)</span>
+            </label>
+            <div class="score-delta" id="enhanceDelta"></div>
+          </div>
+
+          <!-- Live ML Photo Score & Diagnostics -->
+          <div class="score-banner" id="photoScoreBanner">
+            <div class="score-ring">
+              <div class="score-num" id="pawScoreVal">--</div>
+              <div class="score-lbl">Pawpularity</div>
+            </div>
+            <div class="score-meta">
+              <div class="score-pct" id="pawPercentile">Upload or select a photo to run browser LightGBM</div>
+              <div class="diag-grid" id="diagGrid"></div>
+              <div class="dhash-line">
+                <span>64-bit Perceptual dHash: <code id="liveDhash">----------------</code></span>
+                <span id="dhashStatusBadge" class="badge badge-ok">Unique</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <h3>Actionable Visual Coaching (From Model B1/B2 Features)</h3>
+            <div id="photoTipsList" class="tips-list"></div>
+          </div>
+        </div>
+
+        <!-- Right: Collectible Card Preview + Matched High-Urgency Shelter Twin + Sandbox Checkout -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>2. Collectible "Fur Good" Card &amp; Rescue Match</h2>
+              <p class="muted">100% of your RM 8–45 card unlock sponsors a matched long-stay shelter twin.</p>
+            </div>
+            <span class="badge badge-coral">Premium Feature</span>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="cardCanvas" width="720" height="900"></canvas>
+            <div class="watermark-note" id="watermarkNote">Preview Watermark • Complete Sandbox Donation Below to Download Clean HD PNG</div>
+          </div>
+
+          <div class="twin-match-box" id="twinMatchBox">
+            <div class="twin-head">
+              <span class="badge badge-warn">Matched High-Urgency Shelter Twin</span>
+              <span class="twin-risk" id="twinRiskBadge">Long-Stay Risk: --%</span>
+            </div>
+            <div class="twin-body">
+              <div class="twin-title" id="twinTitle">Loading matched rescue...</div>
+              <div class="twin-sub" id="twinSub"></div>
+              <p class="twin-story" id="twinStory"></p>
+              <div class="progress-wrap">
+                <div class="progress-track"><div class="progress-fill" id="twinProgressFill" style="width: 30%"></div></div>
+                <div class="progress-meta">
+                  <span id="twinRaisedLbl">RM 0 raised</span>
+                  <span id="twinGoalLbl">Goal: RM 200</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sandbox Micro-Donation Checkout -->
+          <div class="checkout-box">
+            <div class="checkout-head">
+              <h3>3. Unlock Clean HD Card &amp; Sponsor Twin</h3>
+              <span class="sandbox-tag">SANDBOX CHECKOUT • NO REAL CHARGE</span>
+            </div>
+            <div class="tier-pills" id="tierPills">
+              <button class="tier-btn active" data-rm="8"><strong>RM 8</strong><span>(~$1.80) Card + 3 Meals</span></button>
+              <button class="tier-btn" data-rm="15"><strong>RM 15</strong><span>(~$3.40) 1 Week Food</span></button>
+              <button class="tier-btn" data-rm="45"><strong>RM 45</strong><span>(~$10.20) Full Vaccination</span></button>
+            </div>
+            <div class="pay-methods">
+              <label><input type="radio" name="payMethod" value="DuitNow QR (Sandbox)" checked /> DuitNow QR</label>
+              <label><input type="radio" name="payMethod" value="FPX Malaysia (Sandbox)" /> FPX Online Banking</label>
+              <label><input type="radio" name="payMethod" value="Test Card 4242" /> Test Card (4242)</label>
+            </div>
+            <div class="checkout-actions">
+              <button class="btn btn-primary" id="sandboxPayBtn">💛 Complete Sandbox Sponsorship (RM 8)</button>
+              <button class="btn btn-secondary" id="downloadCardBtn" disabled>⬇️ Download Clean HD PNG</button>
+            </div>
+            <div class="receipt-box hidden" id="receiptBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SHELTER URGENCY OPTIMIZER ==================== -->
+    <section id="tab-shelter" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Shelter Listing Urgency &amp; Cost Estimator</h2>
+              <p class="muted">Test any new shelter profile live — powered by Model A (14,993 PetFinder listings, 5-Fold GroupCV AUC 0.746).</p>
+            </div>
+            <span class="badge badge-teal">Model A • 51.8 KB</span>
+          </div>
+
+          <div class="preset-row">
+            <span>Quick Presets:</span>
+            <button class="chip-btn" data-preset="critical">High-Risk Adult Mixed Dog (0 Photos)</button>
+            <button class="chip-btn" data-preset="senior_cat">Senior Black Cat (Thin Bio)</button>
+            <button class="chip-btn" data-preset="fast_puppy">Healthy Puppy (5 Photos + Rich Bio)</button>
+          </div>
+
+          <form id="shelterForm" class="shelter-form">
+            <div class="form-row-3">
+              <label>Pet Name <input type="text" id="shName" value="Kopi" /></label>
+              <label>Species
+                <select id="shSpecies"><option value="Dog">Dog</option><option value="Cat">Cat</option></select>
+              </label>
+              <label>Age (Months) <input type="number" id="shAge" value="36" min="0" max="240" /></label>
+            </div>
+            <div class="form-row-3">
+              <label>Breed Type
+                <select id="shMixed"><option value="1">Mixed / Domestic</option><option value="0">Purebred</option></select>
+              </label>
+              <label>Primary Color
+                <select id="shColor">
+                  <option value="1">Black</option><option value="2">Brown</option>
+                  <option value="3">Golden</option><option value="5">Cream/Ginger</option>
+                  <option value="6">Gray</option><option value="7">White</option>
+                </select>
+              </label>
+              <label>Maturity Size
+                <select id="shSize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option></select>
+              </label>
+            </div>
+            <div class="form-row-4">
+              <label>Photos Uploaded <input type="number" id="shPhotos" value="0" min="0" max="20" /></label>
+              <label>Adoption Fee (RM) <input type="number" id="shFee" value="0" min="0" max="2000" /></label>
+              <label>Vaccinated
+                <select id="shVacc"><option value="2">No</option><option value="1">Yes</option><option value="3">Unsure</option></select>
+              </label>
+              <label>Sterilized
+                <select id="shSteril"><option value="2">No</option><option value="1">Yes</option><option value="3">Unsure</option></select>
+              </label>
+            </div>
+            <div class="form-row-3">
+              <label>Health Status
+                <select id="shHealth"><option value="1">Healthy</option><option value="2">Minor Injury/Illness</option><option value="3">Serious Condition</option></select>
+              </label>
+              <label>Location
+                <select id="shKl"><option value="0">Outside KL / Selangor</option><option value="1">KL / Selangor</option></select>
+              </label>
+              <label>Group Quantity <input type="number" id="shQty" value="1" min="1" max="10" /></label>
+            </div>
+            <label>Listing Description
+              <textarea id="shDesc" rows="3">Found stray near workshop. Looking for adopter.</textarea>
+            </label>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Live Prediction &amp; Actionable Uplift</h2>
+              <p class="muted">Calibrated probability of staying unadopted &gt;100 days (<code>AdoptionSpeed == 4</code>).</p>
+            </div>
+            <span class="badge badge-warn" id="shTierBadge">--</span>
+          </div>
+
+          <div class="shelter-kpis">
+            <div class="skpi">
+              <div class="skpi-val" id="shRiskVal">--%</div>
+              <div class="skpi-lbl">100-Day Unadopted Risk</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-val" id="shDaysVal">-- d</div>
+              <div class="skpi-lbl">Expected Shelter Stay</div>
+            </div>
+            <div class="skpi">
+              <div class="skpi-val" id="shCostVal">RM --</div>
+              <div class="skpi-lbl">Est. Care Funding Needed</div>
+            </div>
+          </div>
+
+          <div class="cf-box">
+            <h3>Actionable Counterfactual Simulator (Real Model A Re-Evaluation)</h3>
+            <p class="muted small">Note: We only recommend modifiable listing actions (photos &amp; storytelling), transparently avoiding observational medical-tenure confounding.</p>
+            <div id="cfRows" class="cf-rows"></div>
+            <button class="btn btn-secondary" id="applyBestFixBtn">✨ Apply Recommended Photo + Bio Fix to Form</button>
+          </div>
+
+          <div class="milestone-box">
+            <h3>Auto-Generated Micro-Sponsorship Campaign</h3>
+            <div id="autoMilestones" class="milestone-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card-head">
+          <div>
+            <h2>High-Urgency Rescue Directory (30 Curated Profiles From Official Dataset)</h2>
+            <p class="muted">Sorted by Model A out-of-fold 100-day stay risk. Click any pet to sponsor them in the Photo Studio!</p>
+          </div>
+          <div class="filter-pills">
+            <button class="chip-btn active" data-species-filter="All">All (30)</button>
+            <button class="chip-btn" data-species-filter="Dog">Dogs (15)</button>
+            <button class="chip-btn" data-species-filter="Cat">Cats (15)</button>
+          </div>
+        </div>
+        <div id="directoryGrid" class="directory-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ANTI-FRAUD & BOT GUARD ==================== -->
+    <section id="tab-fraud" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Adversarial Attack &amp; Abuse Simulator</h2>
+              <p class="muted">Safeguards donor trust against stolen pet photos, copy-paste scam campaigns, and bot bursts.</p>
+            </div>
+            <span class="badge badge-coral">Model C • Hybrid Guard</span>
+          </div>
+
+          <div class="attack-btns">
+            <button class="btn btn-outline" data-atk="legit">✅ Legitimate Shelter Listing</button>
+            <button class="btn btn-outline" data-atk="stolen">🚨 Stolen Photo Reuse (dHash Hit)</button>
+            <button class="btn btn-outline" data-atk="spam">🤖 Copy-Paste Bot Spam Burst</button>
+            <button class="btn btn-outline" data-atk="scam">💸 Fake RM 2,500 No-Photo Emergency</button>
+          </div>
+
+          <div class="shelter-form mt-16">
+            <div class="form-row-3">
+              <label>Funding Ask / Fee (RM) <input type="number" id="frFee" value="150" /></label>
+              <label>Photo Count <input type="number" id="frPhotos" value="4" /></label>
+              <label>Submissions / Hour <input type="number" id="frVel" value="0.5" step="0.5" /></label>
+            </div>
+            <div class="form-row-2">
+              <label>Max TF-IDF Desc Similarity to Existing Listings (0–1)
+                <input type="number" id="frSim" value="0.18" min="0" max="1" step="0.05" />
+              </label>
+              <label>64-bit Perceptual dHash Watchlist Match
+                <select id="frDhash"><option value="0">No Match (Hamming &gt; 10)</option><option value="1">MATCH DETECTED (Hamming ≤ 10)</option></select>
+              </label>
+            </div>
+            <label>Campaign Description Text
+              <textarea id="frDesc" rows="3">Sweet 2-year-old mixed dog rescued from Shah Alam. Fully dewormed and awaiting first vaccination. Clinic invoice attached for transparency.</textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Real-Time Fraud Risk Audit</h2>
+              <p class="muted">Explainable component breakdown — validated on 1,000 real listings + 250 adversarial attacks.</p>
+            </div>
+            <span class="badge badge-ok" id="fraudVerdictBadge">VERIFIED SAFE</span>
+          </div>
+
+          <div class="fraud-meter">
+            <div class="fraud-score-num" id="fraudScoreNum">0.00</div>
+            <div class="fraud-meter-bar">
+              <div class="fraud-meter-fill" id="fraudMeterFill" style="width: 5%"></div>
+            </div>
+            <p class="fraud-action" id="fraudActionText"></p>
+          </div>
+
+          <div id="fraudBreakdown" class="fraud-breakdown"></div>
+
+          <div class="bench-mini" id="fraudBenchSummary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DATA SCIENCE & UNIT ECONOMICS ==================== -->
+    <section id="tab-science" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Interactive Unit Economics &amp; Budget Deployment Simulator</h2>
+            <p class="muted">Compare PawLift's zero-server browser-edge ML against typical Cloud Vision + LLM API fundraising tools.</p>
+          </div>
+          <span class="badge badge-teal">Budget Deployment Award</span>
+        </div>
+
+        <div class="econ-controls">
+          <label>Monthly Active Visitors: <strong id="econVisitorsLbl">50,000</strong>
+            <input type="range" id="econVisitors" min="5000" max="200000" step="5000" value="50000" />
+          </label>
+          <label>Donor / Card Conversion Rate: <strong id="econConvLbl">5.0%</strong>
+            <input type="range" id="econConv" min="1.0" max="12.0" step="0.5" value="5.0" />
+          </label>
+          <label>Avg Micro-Sponsorship (RM): <strong id="econRmLbl">RM 15</strong>
+            <input type="range" id="econRm" min="8" max="45" step="1" value="15" />
+          </label>
+        </div>
+
+        <div class="econ-compare" id="econCompareGrid"></div>
+      </div>
+
+      <div class="two-col mt-24">
+        <div class="card">
+          <h2>Model A: Adoption Long-Stay Risk Benchmarks (14,993 Listings)</h2>
+          <p class="muted small">5-Fold <code>StratifiedGroupKFold(groups=RescuerID)</code> prevents rescuer leakage (+0.0138 AUC inflation under naive K-Fold).</p>
+          <div id="modelATableWrap"></div>
+        </div>
+        <div class="card">
+          <h2>Model B &amp; C: Photo Visual ML &amp; Fraud Benchmarks (9,885 Clean Photos)</h2>
+          <p class="muted small">All 36 pixel/composition features + 64-bit dHash run natively in HTML5 Canvas with zero server cost.</p>
+          <div id="modelBTableWrap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>PawLift Studio</strong> — Open-Source (MIT) submission for Kaggle <em>PetFinder.my - AI Fur Good</em>.</div>
+      <div>No live PetFinder.my scraping • Sandbox checkout only • 100% browser-side inference</div>
+    </div>
+  </footer>
+
+  <script src="ml_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

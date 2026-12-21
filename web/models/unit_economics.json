@@ -1,0 +1,66 @@
+{
+  "scenarios": {
+    "conservative": {
+      "donors_per_1k_mean": 22.5,
+      "gross_usd_per_1k_median": 73.36,
+      "gross_rm_per_1k_median": 322.8,
+      "pawlift_infra_usd_per_1k": 0.02,
+      "pawlift_pay_fee_usd_per_1k": 3.07,
+      "pawlift_net_usd_per_1k_median": 70.29,
+      "pawlift_net_usd_p10_p90": [
+        46.08,
+        106.33
+      ],
+      "pawlift_net_margin_pct": 95.89,
+      "cloud_llm_infra_usd_per_1k": 30.01,
+      "cloud_llm_net_usd_per_1k_median": 40.51,
+      "cloud_llm_net_margin_pct": 55.77,
+      "cloud_loss_prob_pct": 0.9,
+      "pawlift_loss_prob_pct": 0.0
+    },
+    "base": {
+      "donors_per_1k_mean": 50.0,
+      "gross_usd_per_1k_median": 163.0,
+      "gross_rm_per_1k_median": 717.2,
+      "pawlift_infra_usd_per_1k": 0.02,
+      "pawlift_pay_fee_usd_per_1k": 6.82,
+      "pawlift_net_usd_per_1k_median": 156.22,
+      "pawlift_net_usd_p10_p90": [
+        105.57,
+        232.67
+      ],
+      "pawlift_net_margin_pct": 95.9,
+      "cloud_llm_infra_usd_per_1k": 29.98,
+      "cloud_llm_net_usd_per_1k_median": 126.43,
+      "cloud_llm_net_margin_pct": 78.04,
+      "cloud_loss_prob_pct": 0.0,
+      "pawlift_loss_prob_pct": 0.0
+    },
+    "optimistic": {
+      "donors_per_1k_mean": 90.1,
+      "gross_usd_per_1k_median": 295.37,
+      "gross_rm_per_1k_median": 1299.6,
+      "pawlift_infra_usd_per_1k": 0.02,
+      "pawlift_pay_fee_usd_per_1k": 12.28,
+      "pawlift_net_usd_per_1k_median": 283.18,
+      "pawlift_net_usd_p10_p90": [
+        196.26,
+        410.02
+      ],
+      "pawlift_net_margin_pct": 95.91,
+      "cloud_llm_infra_usd_per_1k": 29.97,
+      "cloud_llm_net_usd_per_1k_median": 253.05,
+      "cloud_llm_net_margin_pct": 85.98,
+      "cloud_loss_prob_pct": 0.0,
+      "pawlift_loss_prob_pct": 0.0
+    }
+  },
+  "annual_projection": {
+    "assumed_monthly_visitors": 50000,
+    "annual_visitors": 600000,
+    "projected_annual_net_usd": 93732.0,
+    "projected_annual_net_rm": 412421.0,
+    "projected_annual_infra_usd": 12.0,
+    "equivalent_pet_vaccinations_funded": 9165
+  }
+}

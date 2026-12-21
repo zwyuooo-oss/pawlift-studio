@@ -1,0 +1,28 @@
+[project]
+name = "petfinder-ai-fur-good"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "zywuooo", email = "gbvqzy@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "kaggle>=2.2.5",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "nbformat>=5.11.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "six>=1.17.0",
+]
+
+[project.scripts]
+petfinder-ai-fur-good = "petfinder_ai_fur_good:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"

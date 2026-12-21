@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ae288209d5",
+    "label": "Sunny Portrait",
+    "src": "samples/sample_1_portrait.jpg",
+    "petName": "Mochi",
+    "species": "Cat",
+    "colorId": 6
+  },
+  {
+    "id": "9578cb8fef",
+    "label": "Dim Background (Enhance)",
+    "src": "samples/sample_2_darkcoat.jpg",
+    "petName": "Oreo",
+    "species": "Cat",
+    "colorId": 1
+  },
+  {
+    "id": "e2de82b95a",
+    "label": "Dark Cage Shot (Coaching)",
+    "src": "samples/sample_3_blurry.jpg",
+    "petName": "Kopi",
+    "species": "Cat",
+    "colorId": 1
+  },
+  {
+    "id": "08fe0dfb75",
+    "label": "Text Poster (Diag Alert)",
+    "src": "samples/sample_4_collage.jpg",
+    "petName": "Kiara",
+    "species": "Dog",
+    "colorId": 2
+  }
+]

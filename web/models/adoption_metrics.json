@@ -1,0 +1,214 @@
+{
+  "dataset_rows": 14993,
+  "unique_rescuers": 5595,
+  "base_longstay_rate": 0.2799,
+  "models_cv": {
+    "1_Dummy_Prior": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.2799,
+      "brier": 0.2016,
+      "ece": 0.0,
+      "top20_precision": 0.2922,
+      "top20_lift": 1.04
+    },
+    "2_LogisticRegression_Full": {
+      "roc_auc": 0.7308,
+      "pr_auc": 0.5067,
+      "brier": 0.1742,
+      "ece": 0.0072,
+      "top20_precision": 0.5487,
+      "top20_lift": 1.96
+    },
+    "3_LGBM_Demographics_Only": {
+      "roc_auc": 0.7351,
+      "pr_auc": 0.5123,
+      "brier": 0.1729,
+      "ece": 0.0069,
+      "top20_precision": 0.5567,
+      "top20_lift": 1.99
+    },
+    "4_LGBM_Plus_Photos_NoNLP": {
+      "roc_auc": 0.7483,
+      "pr_auc": 0.5267,
+      "brier": 0.1699,
+      "ece": 0.0075,
+      "top20_precision": 0.5687,
+      "top20_lift": 2.03
+    },
+    "5_LGBM_BrowserCompact_GroupCV": {
+      "roc_auc": 0.7457,
+      "pr_auc": 0.524,
+      "brier": 0.1707,
+      "ece": 0.0175,
+      "top20_precision": 0.5637,
+      "top20_lift": 2.01
+    },
+    "6_LGBM_ServerLarge_GroupCV": {
+      "roc_auc": 0.7469,
+      "pr_auc": 0.5189,
+      "brier": 0.1706,
+      "ece": 0.0073,
+      "top20_precision": 0.5604,
+      "top20_lift": 2.0
+    },
+    "7_LGBM_Compact_NaiveCV_Leakage": {
+      "roc_auc": 0.7595,
+      "pr_auc": 0.5464,
+      "brier": 0.1673,
+      "ece": 0.0237,
+      "top20_precision": 0.5727,
+      "top20_lift": 2.05
+    }
+  },
+  "days_mae": 41.77,
+  "days_baseline_mae": 45.45,
+  "subgroups": {
+    "Dogs": {
+      "n": 8132,
+      "actual_rate": 0.297,
+      "pred_mean": 0.295,
+      "roc_auc": 0.754,
+      "brier": 0.1733
+    },
+    "Cats": {
+      "n": 6861,
+      "actual_rate": 0.26,
+      "pred_mean": 0.266,
+      "roc_auc": 0.7319,
+      "brier": 0.1676
+    },
+    "Puppy/Kitten (<=3m)": {
+      "n": 7952,
+      "actual_rate": 0.185,
+      "pred_mean": 0.196,
+      "roc_auc": 0.7066,
+      "brier": 0.1369
+    },
+    "Adult (12-47m)": {
+      "n": 2858,
+      "actual_rate": 0.433,
+      "pred_mean": 0.418,
+      "roc_auc": 0.7019,
+      "brier": 0.2163
+    },
+    "Senior (>=48m)": {
+      "n": 891,
+      "actual_rate": 0.333,
+      "pred_mean": 0.327,
+      "roc_auc": 0.7426,
+      "brier": 0.1872
+    },
+    "Mixed Breed": {
+      "n": 12986,
+      "actual_rate": 0.288,
+      "pred_mean": 0.289,
+      "roc_auc": 0.7503,
+      "brier": 0.1721
+    },
+    "Purebred": {
+      "n": 2007,
+      "actual_rate": 0.228,
+      "pred_mean": 0.236,
+      "roc_auc": 0.6998,
+      "brier": 0.1613
+    },
+    "Zero Photos": {
+      "n": 341,
+      "actual_rate": 0.625,
+      "pred_mean": 0.559,
+      "roc_auc": 0.5919,
+      "brier": 0.235
+    },
+    "3+ Photos": {
+      "n": 9059,
+      "actual_rate": 0.245,
+      "pred_mean": 0.252,
+      "roc_auc": 0.7483,
+      "brier": 0.1579
+    },
+    "KL / Selangor": {
+      "n": 12559,
+      "actual_rate": 0.266,
+      "pred_mean": 0.273,
+      "roc_auc": 0.7483,
+      "brier": 0.1654
+    },
+    "Other States": {
+      "n": 2434,
+      "actual_rate": 0.35,
+      "pred_mean": 0.329,
+      "roc_auc": 0.7181,
+      "brier": 0.1979
+    }
+  },
+  "counterfactuals": {
+    "high_risk_cohort_n": 4406,
+    "baseline_mean_risk": 0.4889,
+    "after_4plus_photos": 0.4469,
+    "after_medical_care_proof": 0.5056,
+    "after_photos_plus_story": 0.3946
+  },
+  "top_features_gain": [
+    {
+      "feature": "age_months",
+      "share": 0.2401
+    },
+    {
+      "feature": "photo_amt",
+      "share": 0.1146
+    },
+    {
+      "feature": "is_primary_mixed",
+      "share": 0.1084
+    },
+    {
+      "feature": "log_age",
+      "share": 0.0806
+    },
+    {
+      "feature": "is_dog",
+      "share": 0.0648
+    },
+    {
+      "feature": "quantity",
+      "share": 0.0611
+    },
+    {
+      "feature": "desc_upper_ratio",
+      "share": 0.0537
+    },
+    {
+      "feature": "desc_len",
+      "share": 0.0372
+    },
+    {
+      "feature": "fur_length",
+      "share": 0.0287
+    },
+    {
+      "feature": "maturity_size",
+      "share": 0.0188
+    },
+    {
+      "feature": "kw_trained",
+      "share": 0.0188
+    },
+    {
+      "feature": "is_kl_selangor",
+      "share": 0.0188
+    },
+    {
+      "feature": "is_mixed_breed",
+      "share": 0.0178
+    },
+    {
+      "feature": "sterilized_yes",
+      "share": 0.0175
+    },
+    {
+      "feature": "desc_words",
+      "share": 0.0151
+    }
+  ],
+  "browser_bundle_kb": 51.8
+}
