@@ -2,7 +2,7 @@
 
 **Targeted Tracks:** Main Track | **Budget Deployment Award ($5,000)** | **Premium Feature Award ($5,000)**  
 **Live Demo:** https://zwyuooo-oss.github.io/pawlift-studio/ | **Notebook:** https://www.kaggle.com/code/zwyuoo/pawlift-studio-ai-fur-good  
-**Open-Source Repo (MIT):** https://github.com/zwyuooo-oss/pawlift-studio | **Demo Video (<3 min):** `[INSERT YOUTUBE URL]`
+**Open-Source Repo (MIT):** https://github.com/zwyuooo-oss/pawlift-studio | **Demo Video (2:33):** https://youtu.be/8KHazkg4nkA
 
 ---
 

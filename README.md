@@ -7,6 +7,7 @@
 Open-source submission for the **Kaggle PetFinder.my - AI Fur Good** competition targeting the **Main Track**, **Budget Deployment Award ($5,000)**, and **Premium Feature Award ($5,000)**.
 
 - **Live Working Demo (Zero Server / $0 Cost):** https://zwyuooo-oss.github.io/pawlift-studio/
+- **Walkthrough Video (2:33 HD Demo):** https://youtu.be/8KHazkg4nkA
 - **Public Kaggle Notebook:** https://www.kaggle.com/code/zwyuoo/pawlift-studio-ai-fur-good
 - **Open-Source Repo (MIT):** https://github.com/zwyuooo-oss/pawlift-studio
 
